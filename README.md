@@ -5,6 +5,8 @@
 
 A layered e-commerce REST API built with ASP.NET Core: products, users and orders with stock control.
 
+🇹🇷 [Türkçe açıklama](#türkçe)
+
 ## Highlights
 
 - **Layered design**: Controllers → Services (business rules) → Repositories (data access behind interfaces)
@@ -53,3 +55,29 @@ src/ECommerceApi
 └── Middlewares/     global exception handling
 tests/ECommerceApi.Tests
 ```
+
+## Türkçe
+
+**ECommerceApi**, ASP.NET Core ile yazılmış katmanlı bir e-ticaret REST API'sidir. Ürün, kullanıcı ve sipariş yönetimini stok kontrolüyle birlikte sunar.
+
+### Öne çıkanlar
+
+- **Katmanlı mimari**: Controller → Service (iş kuralları) → Repository (interface arkasında veri erişimi).
+- Girdi için **DTO**'lar kullanılır, entity'ler dışarı açılmaz; doğrulama data annotation'larla yapılır.
+- **İş kuralları** servis katmanında: sipariş verilirken kullanıcı ve ürün kontrol edilir, stok yetersizse sipariş reddedilir ve toplam tutar hesaplanır.
+- **Global exception middleware**, domain hatalarını HTTP durum kodlarına çevirir (`NotFoundException` → 404, `InsufficientStockException` → 400).
+- Repository'ler şimdilik bellek içi; interface arkasında oldukları için servislere dokunmadan EF Core, Dapper gibi bir veritabanı katmanı takılabilir.
+- Elle test için **Swagger UI** ve `.http` dosyası, otomatik test için `WebApplicationFactory` ile **entegrasyon testleri**.
+
+### Endpoint'ler
+
+Ürünler (`/products`: listeleme, getirme, ekleme, stok güncelleme), kullanıcılar (`/users`: benzersiz e-posta ile kayıt, getirme) ve siparişler (`/orders`: sipariş verme, kullanıcının siparişlerini listeleme). Ayrıntılar yukarıdaki tabloda.
+
+### Çalıştırma ve test
+
+```bash
+dotnet run --project src/ECommerceApi
+dotnet test
+```
+
+Swagger arayüzü: `http://localhost:5204/swagger`
