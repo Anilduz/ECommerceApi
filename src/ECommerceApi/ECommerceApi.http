@@ -1,0 +1,18 @@
+@host = http://localhost:5204
+
+GET {{host}}/products
+
+###
+POST {{host}}/users
+Content-Type: application/json
+
+{ "name": "Test User", "email": "test@example.com" }
+
+###
+POST {{host}}/orders
+Content-Type: application/json
+
+{ "userId": 1, "productId": 2, "quantity": 3 }
+
+###
+GET {{host}}/orders/user/1
